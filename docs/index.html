@@ -1,0 +1,1773 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f1f4f8">
+  <title>MoldHouse | EVECTUM CRM</title>
+  <link rel="icon" href="assets/moldhouse-mark.webp" type="image/webp">
+  <style>:root {
+  color-scheme: light;
+  --paper: #e7f0fe;
+  --surface: #f5f9ff;
+  --ink: #111e43;
+  --muted: #53698c;
+  --accent: #0755ef;
+  --line: #cadbf2;
+  --soft: #e5efff;
+  --panel: linear-gradient(135deg,#f9fbff,#eef5ff);
+  --shadow: 0 5px 12px #557aa31a,0 1px 3px #5778a114,inset 0 1px 0 white;
+  --error: #98352c;
+  font-family: 'Segoe UI',Arial,sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  scroll-behavior: smooth;
+}
+
+*,*::before,*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 300px;
+  background: radial-gradient(ellipse at 80% 0%,#f5f9ff 0,transparent 49%),linear-gradient(125deg,#e8f1ff,#e1ecfc);
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+button,input,textarea {
+  font: inherit;
+}
+
+button,input[type='checkbox'] {
+  cursor: pointer;
+}
+
+button,a {
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: .58;
+}
+
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex='-1']:focus-visible {
+  outline: 3px solid #377aec;
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none!important;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  padding: 12px;
+  background: white;
+  z-index: 4;
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+.appbar {
+  background: linear-gradient(#f4f8ffef,#e4efffef);
+  border-bottom: 1px solid #c4d6ed;
+  box-shadow: 0 2px 7px #44658a0b;
+}
+
+.bar-content,.shell {
+  max-width: 1432px;
+  margin: auto;
+  padding-inline: clamp(18px,3.25vw,54px);
+}
+
+.bar-content {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 107px;
+  height: 25px;
+  object-fit: contain;
+}
+
+.brand small {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .035em;
+  background: #e2edff;
+  border: 1px solid #ccdcf8;
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+
+.bar-separator {
+  width: 1px;
+  height: 17px;
+  background: #c2d3ea;
+}
+
+.mobile-client {
+  display: none;
+}
+
+.breadcrumb {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.languages {
+  display: flex;
+  margin-left: auto;
+  align-items: center;
+  background: #dce8fa;
+  border: 1px solid #c6d7ef;
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.languages button {
+  border: 0;
+  background: transparent;
+  color: #4b6388;
+  border-radius: 4px;
+  min-width: 35px;
+  min-height: 25px;
+  font-weight: 650;
+  font-size: 12px;
+}
+
+.languages button[aria-pressed='true'] {
+  background: #fff;
+  color: #064acb;
+  box-shadow: 0 1px 3px #3e62882c;
+}
+
+.shell {
+  padding-block: 26px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: clamp(195px,17.5vw,246px) minmax(0,1fr);
+  align-items: start;
+}
+
+.project {
+  min-width: 0;
+}
+
+.journey,.hero,.form {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.journey {
+  position: sticky;
+  top: 16px;
+  overflow: hidden;
+}
+
+.account {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 22px 18px 20px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(120deg,#edf5ff,#e1edff);
+}
+
+.account {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.account-logo {
+  display: block;
+  width: min(150px,100%);
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.account p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.side-inner {
+  padding: 20px 13px 13px;
+}
+
+.progress-head {
+  font-weight: 600;
+  font-size: 12px;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  margin: 0 5px;
+  color: var(--muted);
+}
+
+#progress-value {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+progress {
+  display: block;
+  width: calc(100% - 10px);
+  height: 5px;
+  appearance: none;
+  border: 0;
+  border-radius: 20px;
+  background: #d9e5f6;
+  accent-color: var(--accent);
+  margin: 9px 5px 16px;
+}
+
+progress::-webkit-progress-bar {
+  background: #d9e5f6;
+  border-radius: 20px;
+}
+
+progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 20px;
+}
+
+progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 20px;
+}
+
+.steps {
+  display: grid;
+  gap: 3px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  text-align: left;
+  color: #425976;
+  font-size: 13px;
+  line-height: 1.25;
+  letter-spacing: -.012em;
+  padding: 6px 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 7px;
+}
+
+.step strong {
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: #e8eff9;
+  border: 1px solid #d8e4f3;
+  color: #53698c;
+  font-size: 10px;
+  font-weight: 650;
+  width: 23px;
+  height: 23px;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.step[aria-current='step'] {
+  background: linear-gradient(110deg,#deebff,#ebf3ff);
+  color: #103e9a;
+  border-color: #b0cbf8;
+  font-weight: 650;
+}
+
+.step[aria-current='step'] strong {
+  background: linear-gradient(#1871ff,#0755e2);
+  border-color: #1160ed;
+  color: white;
+}
+
+.step:not(:disabled):hover {
+  background: #e4eeff;
+}
+
+.draft {
+  position: relative;
+  margin: 16px 4px 0;
+  border-top: 1px solid var(--line);
+  padding: 13px 0 0 16px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.draft:before {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  left: 1px;
+  top: 18px;
+  background: #348263;
+  border-radius: 50%;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: .74fr 1.26fr;
+  overflow: hidden;
+  min-height: 285px;
+}
+
+.hero-copy {
+  padding: clamp(22px,2.4vw,38px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.hero-context,.form-info {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--accent);
+}
+
+.hero-context {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.context-line {
+  height: 2px;
+  width: 18px;
+  border-radius: 4px;
+  background: #2b71ed;
+}
+
+h1,h2,h3,p,figure {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(32px,3.15vw,48px);
+  font-weight: 650;
+  line-height: 1.04;
+  letter-spacing: -.054em;
+  max-width: 14ch;
+  margin-top: 13px;
+  text-wrap: balance;
+}
+
+.hero-text {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.48;
+  margin: 13px 0 18px;
+  max-width: 40ch;
+}
+
+.hero-link,.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(#1470ff,#0046df);
+  color: white;
+  text-decoration: none;
+  border: 1px solid #0b4ddb;
+  box-shadow: 0 3px 7px #195de62b,inset 0 1px 0 #ffffff45;
+  font-size: 13px;
+  font-weight: 650;
+  border-radius: 7px;
+  padding: 9px 13px;
+  min-height: 38px;
+}
+
+.hero-link::after {
+  content: '↓';
+  font: 17px/1 'Segoe UI',Arial;
+}
+
+.hero-link:hover,.primary:hover:not(:disabled) {
+  background: linear-gradient(#0d67fa,#003cc5);
+}
+
+.gallery {
+  position: relative;
+  min-width: 0;
+  border-left: 1px solid var(--line);
+  background: #b9c5d2;
+  isolation: isolate;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  color: white;
+  background: #c5ced9;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 57%;
+  display: block;
+}
+
+.hero-image:after {
+  content: '';
+  position: absolute;
+  inset: 30% 0 0;
+  background: linear-gradient(transparent 30%,#0b192864 65%,#0a1325cc 100%);
+  pointer-events: none;
+}
+
+.hero-image figcaption {
+  position: absolute;
+  z-index: 1;
+  bottom: 58px;
+  left: 18px;
+  font-size: 13px;
+  font-weight: 650;
+  text-shadow: 0 1px 4px #000c;
+}
+
+.gallery-options {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  gap: 7px;
+  z-index: 2;
+}
+
+.gallery-item {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: #606b78;
+  border: 1px solid #ffffff87;
+  border-radius: 5px;
+  padding: 0;
+  width: 51px;
+  height: 33px;
+  box-shadow: 0 1px 3px #0004;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-item[aria-pressed='true'] {
+  outline: 2px solid white;
+  outline-offset: 1px;
+}
+
+.gallery-item:not([aria-pressed='true']):hover {
+  border-color: white;
+}
+
+.gallery-item span,.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.confirmed {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 3px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.confirmed>span {
+  font-weight: 650;
+  flex: none;
+}
+
+.confirmed ul {
+  display: flex;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.confirmed li {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.confirmed li:before {
+  content: '✓';
+  color: #28785e;
+  font-weight: 700;
+}
+
+.workspace {
+  scroll-margin-top: 12px;
+}
+
+.form {
+  padding: clamp(20px,2.4vw,35px);
+  scroll-margin: 14px;
+  min-width: 0;
+}
+
+.form-info {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.form-info span:last-child {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+h2 {
+  font-size: clamp(22px,2.15vw,31px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.intro {
+  margin: 8px 0 20px;
+  max-width: 85ch;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 17px 15px;
+}
+
+.entry {
+  grid-column: 1/-1;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.entry-short {
+  grid-column: auto;
+}
+
+.entry label,.entry legend {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 650;
+  margin: 0 0 3px;
+  padding: 0;
+}
+
+.hint {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0 0 7px;
+}
+
+.text-input {
+  background: linear-gradient(#eaf2ff,#f8fbff);
+  color: var(--ink);
+  padding: 9px 11px;
+  width: 100%;
+  border: 1px solid #b9cde9;
+  border-radius: 7px;
+  box-shadow: inset 0 1px 2px #5a739417;
+  font-size: 15px;
+  line-height: 1.4;
+  min-height: 39px;
+}
+
+.text-input:focus {
+  border-color: var(--accent);
+}
+
+textarea.text-input {
+  min-height: 74px;
+  resize: vertical;
+}
+
+.text-input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.choices .choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #314967;
+  border: 1px solid #c7d8ee;
+  border-radius: 6px;
+  background: #f8fbff;
+  cursor: pointer;
+  margin: 0;
+}
+
+.choice:has(:checked) {
+  background: #deebff;
+  color: #123e96;
+  border-color: #7ba8f5;
+}
+
+input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--accent);
+  flex: none;
+}
+
+.actions {
+  margin-top: 23px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.primary {
+  margin-left: auto;
+}
+
+.secondary,.download {
+  background: linear-gradient(#fff,#eef4ff);
+  color: #25446c;
+  border: 1px solid #bed1eb;
+  border-radius: 7px;
+  padding: 8px 13px;
+  font-size: 13px;
+  min-height: 38px;
+  font-weight: 650;
+}
+
+.secondary:hover,.download:hover {
+  background: #e4efff;
+}
+
+.download {
+  margin: 4px 0 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.download:before {
+  content: '↓';
+  font-size: 16px;
+  line-height: 1;
+}
+
+.summary {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.summary li {
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+
+.summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.summary h3 {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.summary p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 7px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.summary strong {
+  color: var(--ink);
+}
+
+.edit {
+  color: #074bce;
+  background: transparent;
+  border: 0;
+  padding: 5px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 32px;
+}
+
+.permission {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.45;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.permission input {
+  margin-top: 3px;
+}
+
+.receipt {
+  border-left: 3px solid #2f8969;
+  padding: 3px 0 3px 14px;
+  margin-top: 14px;
+}
+
+.receipt p {
+  line-height: 1.55;
+  font-size: 14px;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  min-height: 38px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.bottom span:first-child {
+  font-weight: 750;
+  letter-spacing: .11em;
+}
+
+.banner,.delivery-note,#message {
+  border-radius: 7px;
+  padding: 9px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.banner {
+  margin: 0 0 12px;
+  background: #d8e7fc;
+  color: #345478;
+}
+
+.delivery-note {
+  margin: 0 0 16px;
+  color: #3c5677;
+  background: #e6effb;
+  border-left: 2px solid #769bc8;
+}
+
+.form #message {
+  margin-top: 12px;
+  background: #fff0ec;
+  color: var(--error);
+}
+
+@media(max-width:1120px) {
+  .shell {
+    grid-template-columns: 200px minmax(0,1fr);
+    gap: 15px;
+  }
+  .bar-content,.shell {
+    padding-inline: 20px;
+  }
+  .hero {
+    grid-template-columns: .85fr 1.15fr;
+  }
+  .hero-copy {
+    padding: 23px;
+  }
+  .side-inner {
+    padding-inline: 9px;
+  }
+  .confirmed {
+    display: block;
+  }
+  .confirmed>span {
+    margin-right: 10px;
+  }
+  .confirmed ul {
+    display: inline-flex;
+  }
+}
+
+@media(max-width:800px) {
+  .shell {
+    grid-template-columns: 176px minmax(0,1fr);
+    gap: 11px;
+  }
+  .bar-content,.shell {
+    padding-inline: 12px;
+  }
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    min-height: 245px;
+  }
+  .hero-copy {
+    padding: 17px;
+  }
+  .hero-text {
+    font-size: 13px;
+    margin: 10px 0 12px;
+  }
+  .hero-context {
+    font-size: 11px;
+  }
+  .hero-image figcaption {
+    left: 9px;
+    bottom: 48px;
+  }
+  .gallery-options {
+    left: 9px;
+    right: 9px;
+    bottom: 9px;
+    gap: 5px;
+  }
+  .gallery-item {
+    width: 35px;
+    height: 26px;
+  }
+  .step {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .account {
+    padding: 16px 12px;
+    gap: 9px;
+  }
+  .confirmed {
+    font-size: 11px;
+  }
+  .confirmed ul {
+    gap: 2px 8px;
+  }
+  .form {
+    padding: 18px;
+  }
+}
+
+@media(max-width:680px) {
+  .breadcrumb {
+    display: none;
+  }
+  .mobile-client {
+    display: block;
+    width: 80px;
+    height: 25px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .bar-content,.shell {
+    padding-inline: 12px;
+  }
+  .bar-content {
+    gap: 10px;
+  }
+  .brand img {
+    width: 91px;
+    height: 22px;
+  }
+  .breadcrumb {
+    font-size: 12px;
+  }
+  .shell {
+    display: flex;
+    flex-direction: column;
+    padding-block: 12px;
+    gap: 0;
+  }
+  .project {
+    display: contents;
+  }
+  .journey,.hero,.workspace,.confirmed,.banner,.bottom {
+    width: 100%;
+  }
+  .banner {
+    order: -4;
+    margin-bottom: 8px;
+  }
+  .hero {
+    order: -3;
+    min-height: 216px;
+    grid-template-columns: minmax(0,1fr) minmax(0,.9fr);
+  }
+  .hero-copy {
+    padding: 14px;
+  }
+  .hero-context {
+    font-size: 10px;
+    line-height: 1.25;
+  }
+  .context-line {
+    width: 10px;
+    flex: none;
+  }
+  .hero h1 {
+    font-size: clamp(24px,6.75vw,37px);
+    margin-top: 9px;
+    letter-spacing: -.045em;
+  }
+  .hero-text {
+    font-size: 12px;
+    line-height: 1.38;
+    margin: 8px 0 11px;
+  }
+  .hero-link {
+    min-height: 34px;
+    font-size: 12px;
+    padding: 7px 9px;
+    gap: 4px;
+  }
+  .hero-image img {
+    object-position: 59% center;
+  }
+  .gallery-item {
+    height: 24px;
+    width: 28px;
+  }
+  .gallery-options {
+    gap: 4px;
+    left: 6px;
+    right: 6px;
+  }
+  .hero-image figcaption {
+    font-size: 11px;
+    bottom: 42px;
+  }
+  .confirmed {
+    order: -2;
+    padding: 10px 2px;
+    line-height: 1.55;
+  }
+  .confirmed ul {
+    display: inline;
+    line-height: 1.6;
+  }
+  .confirmed li {
+    display: inline-flex;
+    margin-right: 8px;
+  }
+  .journey {
+    order: -1;
+    position: static;
+    margin: 0 0 10px;
+    border-radius: 9px;
+  }
+  .account {
+    display: none;
+  }
+  .side-inner {
+    padding: 9px 10px;
+  }
+  .progress-head {
+    margin: 0;
+    font-size: 11px;
+  }
+  progress {
+    width: 100%;
+    margin: 5px 0 7px;
+    height: 3px;
+  }
+  .steps {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    gap: 4px;
+    padding: 0 0 2px;
+    scroll-padding: 4px;
+  }
+  .step {
+    flex: none;
+    min-height: 32px;
+    padding: 4px 6px;
+    gap: 5px;
+  }
+  .step strong {
+    width: 18px;
+    height: 18px;
+    font-size: 9px;
+  }
+  .draft {
+    margin: 5px 1px 0;
+    padding: 0 0 0 12px;
+    border: 0;
+    font-size: 11px;
+  }
+  .draft:before {
+    width: 6px;
+    height: 6px;
+    top: 5px;
+  }
+  .form-info {
+    margin-bottom: 8px;
+  }
+  .form {
+    padding: 15px;
+  }
+  .form-info,.form-info span:last-child {
+    font-size: 11px;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .entry-short {
+    grid-column: 1/-1;
+  }
+  .intro {
+    font-size: 13px;
+    margin: 7px 0 15px;
+  }
+  .bottom {
+    padding: 0 3px;
+  }
+  .text-input {
+    font-size: 16px;
+  }
+  .choices .choice {
+    min-height: 38px;
+  }
+  .languages button {
+    min-height: 29px;
+    min-width: 32px;
+  }
+}
+
+@media(max-width:355px) {
+  .hero {
+    grid-template-columns: 1fr .72fr;
+  }
+  .hero-copy {
+    padding: 11px;
+  }
+  .gallery-options {
+    display: grid;
+    grid-template-columns: repeat(2,26px);
+  }
+  .hero-image figcaption {
+    bottom: 65px;
+  }
+  .bar-separator,.breadcrumb {
+    display: none;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
+
+</style>
+</head>
+<body>
+  <a href="#form" class="skip" id="skip"></a>
+  <header class="appbar" id="top"><div class="bar-content">
+    <a class="brand" href="#top" aria-label="EVECTUM CRM"><img src="assets/evectum.svg" alt="EVECTUM" width="119" height="28"><small>CRM</small></a>
+    <span class="bar-separator" aria-hidden="true"></span><span class="breadcrumb" id="bar-space"></span><img class="mobile-client" id="mobile-client" alt="MoldHouse">
+    <div class="languages" role="group" aria-label="RO / RU"><button type="button" data-lang="ro" lang="ro">RO</button><button type="button" data-lang="ru" lang="ru">RU</button></div>
+  </div></header>
+  <main class="shell" id="brief" tabindex="-1">
+    <aside class="journey" aria-labelledby="progress-title">
+      <div class="account"><img class="account-logo" src="assets/moldhouse-wordmark.webp" alt="MoldHouse" width="144" height="40"><p id="account-label"></p></div>
+      <div class="side-inner"><div class="progress-head"><span id="progress-title"></span><span id="progress-value"></span></div>
+        <progress id="progress" max="21" value="0" aria-labelledby="progress-title progress-value"></progress>
+        <nav id="steps" class="steps"></nav>
+        <p class="draft" id="draft" role="status"></p>
+      </div>
+    </aside>
+    <div class="project">
+      <div id="preview-note" class="banner" hidden></div>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy"><div class="hero-context"><span class="context-line" aria-hidden="true"></span><span id="hero-label"></span></div>
+          <h1 id="hero-title"></h1><p class="hero-text" id="hero-text"></p>
+          <a class="hero-link" href="#form" id="hero-action"></a></div>
+        <div class="gallery"><figure class="hero-image"><picture><img id="catalog-photo" src="assets/moldhouse-sliding.webp" alt="" fetchpriority="high" width="1200" height="670"></picture><figcaption id="image-caption" aria-live="polite"></figcaption></figure>
+          <div class="gallery-options" role="group" id="gallery-options">
+            <button type="button" class="gallery-item" data-image="sliding"><img id="first-thumb" alt=""><span></span></button>
+            <button type="button" class="gallery-item" data-image="terrace"><img src="assets/moldhouse-terrace.webp" alt=""><span></span></button>
+            <button type="button" class="gallery-item" data-image="pvc"><img src="assets/moldhouse-pvc.webp" alt=""><span></span></button>
+            <button type="button" class="gallery-item" data-image="aluminium"><img src="assets/moldhouse-aluminium.webp" alt=""><span></span></button>
+          </div>
+        </div>
+      </section>
+      <div class="confirmed" aria-labelledby="confirmed-title"><span id="confirmed-title"></span><ul id="confirmed-items"></ul></div>
+      <section class="workspace" aria-labelledby="step-title"><form id="form" class="form" tabindex="-1" novalidate>
+        <div class="form-info"><span id="section-count"></span><span id="answers-count"></span></div>
+        <p id="delivery-note" class="delivery-note" hidden></p>
+        <div id="step-content"></div><div id="message" role="alert" hidden></div>
+        <div class="actions" id="actions"><button type="button" class="secondary" id="back"></button><button type="submit" class="primary" id="next"></button></div>
+      </form></section>
+      <footer class="bottom"><span>EVECTUM</span><span id="footer-text"></span></footer>
+    </div>
+  </main>
+  <script id="questionnaire" type="application/json">{
+  "version": "2026-12-04.1",
+  "stages": [
+    {
+      "id": "catalog",
+      "title": ["Catalog și ofertare", "Каталог и расчёт"],
+      "intro": ["Am pornit de la gamele VEKA 70/82, WHS 60/72 și sistemele din aluminiu prezentate pe site. Avem nevoie de lista pe care o folosiți astăzi în oferte.", "Мы изучили линейки VEKA 70/82, WHS 60/72 и алюминиевые системы на сайте. Уточним, какие из них сегодня попадают в сметы."],
+      "fields": [
+        {"id":"name","kind":"text","required":true,"label":["Nume și rol", "Имя и роль"],"hint":["Cine completează răspunsurile?", "Кто заполняет анкету?"]},
+        {"id":"contact","kind":"text","label":["Contact pentru clarificări", "Контакт для уточнений"],"hint":["E-mail sau telefon de serviciu", "Рабочая почта или телефон"]},
+        {"id":"ranges","kind":"choices","label":["Ce game vindeți în prezent?", "Какие направления продаёте сейчас?"],"hint":["Alegeți toate variantele aplicabile.","Отметьте все подходящие варианты."],"options":{"pvc":["Ferestre PVC","Окна ПВХ"],"alu":["Ferestre aluminiu","Алюминиевые окна"],"doors":["Uși de exterior","Входные двери"],"sliding":["Glisante și terase","Раздвижные системы и террасы"],"facade":["Fațade vitrate","Светопрозрачные фасады"],"garage":["Porți de garaj","Гаражные ворота"],"mesh":["Plase anti-insecte","Москитные сетки"],"other":["Alte produse sau servicii","Другие изделия или услуги"]}},
+        {"id":"systems","label":["Ce sisteme și opțiuni ajung efectiv în comandă?", "Какие системы и опции входят в реальные заказы?"],"hint":["VEKA, WHS, Aluprof, Alumil sau Cortizo. Indicați gamele active, sticla, feroneria, finisajele și ce cumpărați gata făcut.", "Например, VEKA, WHS, Aluprof, Alumil или Cortizo. Укажите актуальные серии, стеклопакеты, фурнитуру, отделку и что закупаете готовым."]},
+        {"id":"pricing","label":["Cum calculați și aprobați prețul?", "Где рассчитываете и кто утверждает цену?"],"hint":["Programul și versiunea, sursa tarifelor, ce intră în preț, variantele, transportul, montajul și aprobarea reducerii.", "Программа и версия, источник тарифов, состав цены, опции, доставка, монтаж и согласование скидок."]}
+      ]
+    },
+    {
+      "id": "sales",
+      "title": ["Cereri și măsurători", "Заявки и замеры"],
+      "intro": ["Am găsit două formulare pe site-ul de prezentare și o promisiune de ofertare în 24 de ore. Spuneți-ne cum trece o cerere de la primul contact la lansare.", "На сайте нашли две формы и обещание подготовить предложение за 24 часа. Уточним путь от первого обращения до запуска."],
+      "fields": [
+        {"id":"channels","label":["Unde ajung solicitările?", "Куда попадают обращения?"],"hint":["Cele două site-uri, WhatsApp, telefon, showroom sau alte canale. Cine le preia, le unește dacă se repetă și urmărește timpul de răspuns?", "Два сайта, WhatsApp, телефон, шоурум и другие каналы. Кто принимает заявки, объединяет повторы и следит за ответом?"]},
+        {"id":"measure","label":["Cum se face și se aprobă măsurătoarea?", "Как выполняют и утверждают замер?"],"hint":["Programare, cod gol, dimensiunile golului și ale produsului, schiță, fotografii și revizia aprobată. Este nevoie de lucru fără internet?", "Запись на выезд, код проёма, размеры проёма и изделия, эскиз, фото и утверждённая версия. Нужна ли работа без связи?"]},
+        {"id":"terms","label":["Ce termene comunicați și de când curg?", "Какие сроки обещаете и с какого момента их считаете?"],"hint":["Primul răspuns, oferta fermă, producția și montajul. Separați PVC, aluminiu, glisante și comenzi speciale. Specificați zile lucrătoare sau calendaristice.", "Первый ответ, точное КП, изготовление и монтаж. Уточните отдельно ПВХ, алюминий, раздвижные и нестандартные заказы, рабочие или календарные дни."]},
+        {"id":"approval","label":["Când intră o comandă în producție?", "Что разрешает запуск заказа в производство?"],"hint":["Oferta acceptată, contractul, avansul și desenul aprobat. Cine decide ce se întâmplă dacă se schimbă o dimensiune sau o opțiune?", "Принятое КП, договор, аванс и утверждённый чертёж. Кто решает, что делать при изменении размера или комплектации?"]}
+      ]
+    },
+    {
+      "id": "production",
+      "title": ["Atelier și materiale", "Цех и снабжение"],
+      "intro": ["Am notat că produceți în atelierul propriu. Aici ne interesează legătura dintre desen, materiale, utilaje și starea comenzii.", "Собственный цех уже учли. Здесь важна связь чертежа с материалами, оборудованием и готовностью заказа."],
+      "fields": [
+        {"id":"workshop","label":["Cum circulă comanda în atelier?", "Как заказ проходит по цеху?"],"hint":["Etape PVC și aluminiu, responsabili, capacitate, loturi și comenzi urgente. Cum se vede ce este gata pentru livrare?", "Этапы ПВХ и алюминия, ответственные, загрузка, партии и срочные заказы. Где видно готовность к доставке?"]},
+        {"id":"machines","label":["Ce preiau programul de debitare și utilajele?", "Какие данные получают раскрой и оборудование?"],"hint":["Marca și modelul, programul de calcul și debitare, formatele de export, lista de materiale, etichete și introducerea manuală.", "Марка, модель, ПО расчёта и раскроя, форматы экспорта, ведомость материалов, этикетки и ручной ввод."]},
+        {"id":"stock","label":["Cum rezervați și urmăriți materialele?", "Как резервируете и учитываете материалы?"],"hint":["Profile, sticlă, feronerie și benzi de montaj. Unde vedeți lipsurile, achizițiile, stocul, consumul și resturile de profil?", "Профили, стекло, фурнитура и монтажные ленты. Где видны недостача, закупки, остатки, расход и обрезки профиля?"]},
+        {"id":"qc","label":["Ce verificați înainte de expediere?", "Что проверяете перед отгрузкой?"],"hint":["Dimensiuni, finisaj, geam, accesorii, lot, etichetă și ambalare. Cum înregistrați defectele, refacerea și livrarea pe etape?", "Размер, отделка, стекло, комплект, партия, этикетка и упаковка. Как фиксируете брак, переделку и частичную поставку?"]}
+      ]
+    },
+    {
+      "id": "field",
+      "title": ["Montaj și garanție", "Монтаж и гарантия"],
+      "intro": ["Aveți deja dispecer, echipe și calendar de deplasări. Vrem să înțelegem cum programați lucrarea și ce dovezi păstrați pentru montajul cu etanșare diferențiată.", "Диспетчера, бригады и календарь уже учли. Уточним, как назначают выезд и какие данные остаются после монтажа с раздельной герметизацией."],
+      "fields": [
+        {"id":"dispatch","label":["Cum programați echipele și livrarea?", "Как планируете бригады и доставку?"],"hint":["Unde țineți calendarul? Contează zona, durata, complexitatea, transportul sau disponibilitatea? Cine reprogramează și anunță clientul?", "Где ведёте календарь? Что влияет на назначение: район, длительность, сложность, транспорт или доступность? Кто переносит выезд и уведомляет клиента?"]},
+        {"id":"nzeb","label":["Ce include montajul nZEB și când diferă?", "Что входит в ваш монтаж nZEB и когда его состав меняется?"],"hint":["Pregătirea golului, fixarea, etanșarea interioară și exterioară, glafurile. Precizați dacă beneficiarul poate alege alt montaj și când se cere Blower Door.", "Подготовка проёма, крепление, внутренняя и наружная герметизация, отливы и подоконники. Можно ли выбрать другой монтаж и когда требуется Blower Door?"]},
+        {"id":"acceptance","label":["Cum se predă și se acceptă lucrarea?", "Как сдаёте и принимаете монтаж?"],"hint":["Ce primește echipa pe telefon? Ce fotografiază? Cine semnează actul și urmărește observațiile sau revenirea la client?", "Что бригада получает на телефон и что фотографирует? Кто подписывает акт и контролирует замечания или повторный выезд?"]},
+        {"id":"warranty","label":["Ce garanții sunt valabile astăzi?", "Какие гарантии действуют сегодня?"],"hint":["Pe site-uri apar formulări diferite. Vă rugăm să indicați termenele pentru profil, geam, feronerie, montaj, glisante și porți, data de început și cum se deschide o reclamație.", "Сайты дают разные формулировки. Укажите сроки по профилю, стеклопакету, фурнитуре, монтажу, раздвижным системам и воротам. С какой даты считается гарантия и как оформляют обращение?"]}
+      ]
+    },
+    {
+      "id": "pilot",
+      "title": ["Date și primul pilot", "Данные и первый пилот"],
+      "intro": ["Alegem un flux complet și un exemplu real pentru a verifica trecerea dintre vânzări, atelier, echipe și service.", "Выберем сквозной процесс и реальный пример для проверки связи продаж, цеха, бригад и сервиса."],
+      "fields": [
+        {"id":"priority","required":true,"label":["Ce ați vrea să funcționeze la primul pilot?", "Что должно заработать в первом пилоте?"],"hint":["Indicați una până la trei priorități. De exemplu, ofertă fără reintroducere, vizibilitatea atelierului sau calendarul montajelor.", "Назовите от одной до трёх задач. Например, КП без повторного ввода, готовность заказа в цехе или календарь монтажа."]},
+        {"id":"systems_now","label":["Ce aplicații și date trebuie păstrate?", "Какие программы и данные нужно сохранить?"],"hint":["CRM, contabilitate, calendar, fișiere și cataloage. Ce migrăm și cine confirmă? Cine vede prețurile, costurile sau datele clienților?", "CRM, бухгалтерия, календарь, файлы и каталоги. Что переносим и кто сверяет? Кто видит цены, себестоимость или данные клиентов?"]},
+        {"id":"scale","label":["Ce volum și ce indicatori sunt importanți?", "Какая нагрузка и какие показатели важны?"],"hint":["Comenzi pe lună, echipe, puncte de lucru, sezonalitate. Ce trebuie să vedeți zilnic despre termene, capacitate, cost sau reclamații?", "Заказы в месяц, бригады, площадки, сезонность. Что нужно видеть ежедневно по срокам, загрузке, себестоимости или рекламациям?"]},
+        {"id":"documents","label":["Exemplu de comandă fără date personale", "Пример заказа без персональных данных"],"hint":["Lăsați o referință la un dosar accesibil echipei de proiect: măsurătoare, ofertă, desen, listă de materiale, montaj și recepție. Un caz cu modificări este util.", "Оставьте ссылку на папку для команды проекта: замер, КП, чертёж, ведомость, монтаж и акт. Подойдёт заказ с изменениями или переделкой."]}
+      ]
+    }
+  ]
+}
+</script>
+  <script id="settings" type="application/json">{"preview": false, "endpoint": "https://moldhouse-brief-api.vercel.app/api/submit"}</script>
+  <script>/* Local Word export. The package uses the ZIP stored method and needs no network. */
+(() => {
+  'use strict';
+  const encoder = new TextEncoder();
+  const xmlHeader = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const checksumTable = Uint32Array.from({ length: 256 }, (_, index) => {
+    let value = index;
+    for (let bit = 0; bit < 8; bit++) {
+      value = (value >>> 1) ^ ((value & 1) ? 0xedb88320 : 0);
+    }
+    return value;
+  });
+  function checksum(bytes) {
+    let crc = 0xffffffff;
+    for (const byte of bytes) crc = (crc >>> 8) ^ checksumTable[(crc ^ byte) & 255];
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+  function record(size, signature) {
+    const view = new DataView(new ArrayBuffer(size));
+    view.setUint32(0, signature, true);
+    return view;
+  }
+  function pack(files) {
+    const blocks = [];
+    const directory = [];
+    let offset = 0;
+    let directorySize = 0;
+    for (const [name, xml] of Object.entries(files)) {
+      const path = encoder.encode(name);
+      const data = encoder.encode(xmlHeader + xml);
+      const crc = checksum(data);
+      const local = record(30, 0x04034b50);
+      local.setUint16(4, 20, true);
+      local.setUint16(12, 33, true);
+      local.setUint32(14, crc, true);
+      local.setUint32(18, data.length, true);
+      local.setUint32(22, data.length, true);
+      local.setUint16(26, path.length, true);
+      blocks.push(local.buffer, path, data);
+      const central = record(46, 0x02014b50);
+      central.setUint16(4, 20, true);
+      central.setUint16(6, 20, true);
+      central.setUint16(14, 33, true);
+      central.setUint32(16, crc, true);
+      central.setUint32(20, data.length, true);
+      central.setUint32(24, data.length, true);
+      central.setUint16(28, path.length, true);
+      central.setUint32(42, offset, true);
+      directory.push(central.buffer, path);
+      directorySize += central.byteLength + path.length;
+      offset += local.byteLength + path.length + data.length;
+    }
+    const end = record(22, 0x06054b50);
+    const count = Object.keys(files).length;
+    end.setUint16(8, count, true);
+    end.setUint16(10, count, true);
+    end.setUint32(12, directorySize, true);
+    end.setUint32(16, offset, true);
+    return new Blob([...blocks, ...directory, end.buffer], {
+      type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    });
+  }
+
+  function para(text, size = 22, bold = false) {
+    const clean = text.replace(/[^\u0009\u000a\u000d\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu, '');
+    const value = clean.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    const lines = value.split(/\r\n|\r|\n/).map(line => '<w:t xml:space="preserve">' + line + '</w:t>');
+    return '<w:p><w:pPr>' + (bold ? '<w:keepNext/>' : '') + '<w:spacing w:after="100"/></w:pPr>' +
+      '<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>' + (bold ? '<w:b/>' : '') +
+      '<w:color w:val="' + (bold ? '143969' : '162943') + '"/><w:sz w:val="' + size +
+      '"/></w:rPr>' + lines.join('<w:br/>') + '</w:r></w:p>';
+  }
+
+  window.downloadMoldHouseBrief = function (schema, answers, lang) {
+    const ru = lang === 'ru';
+    const ix = ru ? 1 : 0;
+    const parts = [
+      para(ru ? 'MoldHouse · Анкета CRM' : 'MoldHouse · Chestionar CRM', 38, true),
+      para(ru ? 'Известно о компании' : 'Ce știm despre companie', 28, true),
+      para(ru ? 'Собственный цех, продажи и монтаж. Диспетчер, несколько бригад и календарь выездов.' :
+        'Atelier propriu, vânzare și montaj. Dispecer, mai multe echipe și calendar de deplasări.'),
+    ];
+    for (const stage of schema.stages) {
+      parts.push(para(stage.title[ix], 28, true));
+      let count = 0;
+      for (const field of stage.fields) {
+        const answer = answers[field.id];
+        let value = typeof answer === 'string' ? answer.trim() : '';
+        if (field.options && Array.isArray(answer)) {
+          value = answer.filter(key => Object.hasOwn(field.options, key)).map(key => field.options[key][ix]).join(', ');
+        }
+        if (value) {
+          parts.push(para(field.label[ix], 23, true), para(value));
+          count++;
+        }
+      }
+      if (!count) parts.push(para(ru ? 'Раздел оставлен без ответа.' : 'Secțiune fără răspuns.'));
+    }
+    const wordNs = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+    const pkgNs = 'http://schemas.openxmlformats.org/package/2006/';
+    const mime = 'application/vnd.openxmlformats-';
+    const file = pack({
+      '[Content_Types].xml': '<Types xmlns="' + pkgNs + 'content-types"><Default Extension="rels" ContentType="' +
+        mime + 'package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override ' +
+        'PartName="/word/document.xml" ContentType="' + mime + 'officedocument.wordprocessingml.document.main+xml"/></Types>',
+      '_rels/.rels': '<Relationships xmlns="' + pkgNs + 'relationships"><Relationship Id="rId1" ' +
+        'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+      'word/document.xml': '<w:document xmlns:w="' + wordNs + '"><w:body>' + parts.join('') +
+        '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" ' +
+        'w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>',
+    });
+    const url = URL.createObjectURL(file);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'MoldHouse-Brief-' + lang.toUpperCase() + '.docx';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  };
+})();
+</script>
+  <script>(() => {
+  'use strict';
+
+  const schema = JSON.parse(document.getElementById('questionnaire').textContent);
+  const config = JSON.parse(document.getElementById('settings').textContent);
+  const last = schema.stages.length;
+  const storageKey = `moldhouse-brief:${schema.version}:${config.preview ? 'preview' : 'client'}`;
+  const words = {
+    skip: ['Sari la formular', 'К анкете'],
+    label: ['MoldHouse · Proiect CRM', 'MoldHouse · Проект CRM'],
+    space: ['Fișa de proiect', 'Карточка проекта'],
+    account: ['Spațiul clientului', 'Кабинет клиента'],
+    section: ['Secțiunea', 'Раздел'],
+    of: ['din', 'из'],
+    answered: ['Răspunsuri', 'Ответы'],
+    products: ['Catalogul MoldHouse', 'Каталог MoldHouse'],
+    download: ['Descarcă o copie Word', 'Скачать копию Word'],
+    downloadMode: ['Puteți completa chestionarul și descărca răspunsurile în Word. Trimiterea prin e-mail este disponibilă prin invitație.', 'Можно заполнить анкету и скачать ответы в Word. Отправка по почте доступна по приглашению.'],
+    downloadOnly: ['Puteți completa chestionarul și descărca răspunsurile în Word la ultimul pas. Trimiterea prin e-mail este momentan indisponibilă.', 'Можно заполнить анкету и скачать ответы в Word на последнем шаге. Отправка по почте пока недоступна.'],
+    reviewLocal: ['Verificați răspunsurile și descărcați o copie în format Word.', 'Проверьте ответы и скачайте копию в формате Word.'],
+    hero: ['De la măsurare la montaj.', 'От замера до монтажа.'],
+    subtitle: ['Cum ajunge o cerere de pe site în atelier și apoi la echipa de montaj? Răspunsurile dvs. vor sta la baza CRM-ului MoldHouse.', 'Как заявка с сайта попадает в цех, а затем к бригаде? Ваши ответы помогут спроектировать CRM для MoldHouse.'],
+    start: ['La chestionar', 'К анкете'],
+
+    known: ['Am notat deja', 'Уже учли'],
+    facts: [ ['Producție proprie', 'Собственный цех'], ['Vânzare și montaj', 'Продажа и монтаж'], ['Dispecer și mai multe echipe', 'Диспетчер и несколько бригад'], ['Calendar de deplasări', 'Календарь выездов'] ],
+    progress: ['Răspunsuri completate', 'Заполнено ответов'],
+    draft: ['Ciorna se salvează în acest browser.', 'Черновик сохраняется в этом браузере.'],
+    localOnly: ['Păstrați fila deschisă pentru a continua completarea.', 'Оставьте вкладку открытой, чтобы сохранить введённое.'],
+    preview: ['Previzualizare EVECTUM. Folosiți date de probă. Trimiterea este simulată.', 'Предпросмотр EVECTUM. Используйте тестовые данные. Отправка имитируется.'],
+    review: ['Verificare și trimitere', 'Проверка и отправка'],
+    reviewIntro: ['Verificați ce ați completat. La trimitere, răspunsurile ajung la echipa EVECTUM pentru pregătirea proiectului MoldHouse.', 'Проверьте ответы. После отправки их получит команда EVECTUM для подготовки проекта MoldHouse.'],
+    consent: ['Confirm răspunsurile și sunt de acord să le transmit echipei EVECTUM pentru pregătirea proiectului.', 'Подтверждаю ответы и согласен передать их команде EVECTUM для подготовки проекта.'],
+    back: ['Înapoi', 'Назад'],
+    next: ['Mai departe', 'Продолжить'],
+    check: ['Verificați răspunsurile', 'Проверить ответы'],
+    send: ['Trimiteți răspunsurile', 'Отправить ответы'],
+    sendDemo: ['Simulați trimiterea', 'Имитировать отправку'],
+    sending: ['Se trimit…', 'Отправляем…'],
+    edit: ['Editează', 'Изменить'],
+    empty: ['Niciun răspuns în acest capitol.', 'В этом разделе нет ответов.'],
+    required: ['Completați câmpul marcat înainte de trimitere.', 'Заполните отмеченное поле перед отправкой.'],
+    permit: ['Confirmați acordul de trimitere.', 'Подтвердите согласие на отправку.'],
+    missingInvite: ['Folosiți linkul de invitație trimis de EVECTUM. Ciorna rămâne în browser.', 'Откройте ссылку-приглашение EVECTUM. Черновик сохранён в браузере.'],
+    inactive: ['Trimiterea nu este activată pentru acest link. Ciorna rămâne în browser.', 'Отправка по этой ссылке пока недоступна. Черновик остаётся в браузере.'],
+    network: ['Trimiterea nu a fost confirmată. Verificați conexiunea și reîncercați. Ciorna rămâne în browser.', 'Отправка не подтверждена. Проверьте соединение и повторите. Черновик остаётся в браузере.'],
+    delivered: ['Răspunsuri trimise', 'Ответы отправлены'],
+    demoDone: ['Simulare finalizată', 'Тестовое прохождение завершено'],
+    thanks: ['Vă mulțumim. Echipa de proiect va folosi răspunsurile pentru pregătirea implementării.', 'Спасибо. Команда проекта использует ответы для подготовки внедрения.'],
+    demoThanks: ['Ați parcurs fluxul de probă. Răspunsurile nu au fost transmise.', 'Вы прошли тестовый сценарий. Ответы не передавались.'],
+    ref: ['Număr de referință', 'Номер анкеты'],
+    footer: ['Pregătirea proiectului MoldHouse', 'Подготовка проекта MoldHouse'],
+    stepNav: ['Capitolele chestionarului', 'Разделы анкеты'],
+  };
+
+  const get = (id) => document.getElementById(id);
+  const el = (tag, name, value) => {
+    const node = document.createElement(tag);
+    if (name) node.className = name;
+    if (value !== undefined) node.textContent = value;
+    return node;
+  };
+  function loadDraft() {
+    try {
+      return JSON.parse(localStorage.getItem(storageKey)) || {};
+    } catch {
+      return {};
+    }
+  }
+
+  const previous = loadDraft();
+  let lang = previous.lang === 'ru' ? 'ru' : 'ro';
+  let step = Number.isInteger(previous.step) ? Math.min(Math.max(previous.step, 0), last) : 0;
+  let answers = previous.answers && typeof previous.answers === 'object' ? previous.answers : {};
+  let pending = previous.pending || null;
+  let receipt = previous.receipt || null;
+  let consented = false;
+  let busy = false;
+  let invite = '';
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  if (!config.preview) {
+    try {
+      if (fragment.has('invite')) {
+        invite = fragment.get('invite');
+        sessionStorage.setItem(`${storageKey}:invite`, invite);
+        history.replaceState(null, '', location.pathname + location.search);
+      } else {
+        invite = sessionStorage.getItem(`${storageKey}:invite`) || '';
+      }
+    } catch {
+      invite ||= fragment.get('invite') || '';
+    }
+  }
+
+  const tr = (pair) => pair[lang === 'ro' ? 0 : 1];
+  const t = (key) => tr(words[key]);
+  const setText = (id, key) => { get(id).textContent = t(key); };
+
+  function save() {
+    let key = 'draft';
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({ lang, step, answers, pending, receipt }));
+    } catch {
+      key = 'localOnly';
+    }
+    updateProgress();
+    get('draft').hidden = Boolean(receipt);
+    if (get('draft').textContent !== t(key)) setText('draft', key);
+  }
+
+  function go(index) {
+    if (busy || receipt) return;
+    step = Math.min(Math.max(index, 0), last);
+    render();
+    get('step-title').focus({ preventScroll: true });
+    get('form').scrollIntoView({ block: 'start' });
+  }
+
+  function clearMessage() {
+    get('message').hidden = true;
+    get('message').textContent = '';
+  }
+
+  function message(key, node) {
+    get('message').hidden = false;
+    setText('message', key);
+    if (node) {
+      node.setAttribute('aria-invalid', 'true');
+      node.focus();
+    }
+  }
+
+  function renderField(field) {
+    const id = `question-${field.id}`;
+    const isChoices = field.kind === 'choices';
+    const wrapper = el(isChoices ? 'fieldset' : 'div', field.kind === 'text' ? 'entry entry-short' : 'entry');
+    const label = el(isChoices ? 'legend' : 'label', null, tr(field.label) + (field.required ? ' *' : ''));
+    if (!isChoices) label.htmlFor = id;
+    wrapper.append(label);
+    const hint = el('p', 'hint', tr(field.hint));
+    hint.id = `${id}-help`;
+    wrapper.append(hint);
+
+    if (isChoices) {
+      wrapper.setAttribute('aria-describedby', hint.id);
+      const choices = el('div', 'choices');
+      const chosen = Array.isArray(answers[field.id]) ? answers[field.id] : [];
+      for (const [value, text] of Object.entries(field.options)) {
+        const choice = el('label', 'choice');
+        const checkbox = el('input');
+        checkbox.type = 'checkbox';
+        checkbox.value = value;
+        checkbox.checked = chosen.includes(value);
+        checkbox.addEventListener('change', () => {
+          answers[field.id] = Array.from(choices.querySelectorAll(':checked'), (item) => item.value);
+          consented = false;
+          save();
+        });
+        choice.append(checkbox, el('span', null, tr(text)));
+        choices.append(choice);
+      }
+      wrapper.append(choices);
+      return wrapper;
+    }
+
+    const short = field.kind === 'text';
+    const input = el(short ? 'input' : 'textarea', 'text-input');
+    input.id = id;
+    input.name = field.id;
+    input.maxLength = short ? 180 : 1200;
+    input.required = Boolean(field.required);
+    input.value = typeof answers[field.id] === 'string' ? answers[field.id] : '';
+    input.setAttribute('aria-describedby', hint.id);
+    input.addEventListener('input', () => {
+      answers[field.id] = input.value;
+      consented = false;
+      input.removeAttribute('aria-invalid');
+      save();
+    });
+    wrapper.append(input);
+    return wrapper;
+  }
+
+  function showAnswer(field) {
+    const value = answers[field.id];
+    if (field.kind === 'choices') {
+      return Array.isArray(value) ? value.filter((item) => Object.hasOwn(field.options, item)).map((item) => tr(field.options[item])).join(', ') : '';
+    }
+    return typeof value === 'string' ? value.trim() : '';
+  }
+
+  const fields = schema.stages.flatMap((stage) => stage.fields);
+  function updateProgress() {
+    const count = receipt ? receipt.count : fields.filter(showAnswer).length;
+    get('progress').max = fields.length;
+    get('progress').value = count ?? 0;
+    get('progress-value').textContent = count == null ? '✓' : `${count} / ${fields.length}`;
+    const stage = schema.stages[step];
+    const stageCount = stage ? stage.fields.filter(showAnswer).length : fields.filter(showAnswer).length;
+    get('answers-count').textContent = receipt ? '' : `${t('answered')} · ${stageCount} / ${stage ? stage.fields.length : fields.length}`;
+  }
+
+  const galleryTitles = {
+    sliding: ['Uși glisante', 'Раздвижные двери'], terrace: ['Terase', 'Террасы'],
+    pvc: ['Ferestre PVC', 'Окна ПВХ'], aluminium: ['Ferestre din aluminiu', 'Алюминиевые окна'],
+  };
+  const galleryButtons = Array.from(document.querySelectorAll('[data-image]'));
+  let activeImage = 'sliding';
+  get('first-thumb').src = get('catalog-photo').src;
+  get('mobile-client').src = document.querySelector('.account-logo').src;
+  function renderGallery() {
+    const title = tr(galleryTitles[activeImage]);
+    const photo = get('catalog-photo');
+    get('gallery-options').setAttribute('aria-label', t('products'));
+    for (const item of galleryButtons) {
+      const selected = item.dataset.image === activeImage;
+      const name = tr(galleryTitles[item.dataset.image]);
+      item.querySelector('span').textContent = name;
+      item.title = name;
+      item.setAttribute('aria-pressed', String(selected));
+      if (selected) {
+        const src = item.querySelector('img').src;
+        if (photo.src !== src) photo.src = src;
+      }
+    }
+    photo.alt = `MoldHouse · ${title}`;
+    get('image-caption').textContent = `MoldHouse / ${title}`;
+  }
+  for (const item of galleryButtons) item.addEventListener('click', () => {
+    activeImage = item.dataset.image;
+    renderGallery();
+  });
+
+  const canSend = () => Boolean(config.preview || (config.endpoint && invite));
+
+  function summary() {
+    const root = el('div');
+    const list = el('ol', 'summary');
+    schema.stages.forEach((stage, index) => {
+      const item = el('li');
+      const head = el('div', 'summary-head');
+      const edit = el('button', 'edit', t('edit'));
+      edit.type = 'button';
+      edit.setAttribute('aria-label', `${t('edit')} ${tr(stage.title)}`);
+      edit.addEventListener('click', () => go(index));
+      head.append(el('h3', null, tr(stage.title)), edit);
+      item.append(head);
+      const filled = stage.fields.map((field) => [tr(field.label), showAnswer(field)]).filter(([, value]) => value);
+      for (const [label, value] of filled) {
+        const paragraph = el('p');
+        paragraph.append(el('strong', null, label), document.createTextNode(`\n${value}`));
+        item.append(paragraph);
+      }
+      if (!filled.length) item.append(el('p', null, t('empty')));
+      list.append(item);
+    });
+
+    const line = el('label', 'permission');
+    const check = el('input');
+    check.type = 'checkbox';
+    check.id = 'consent';
+    check.checked = consented;
+    check.addEventListener('change', () => { consented = check.checked; clearMessage(); });
+    line.append(check, el('span', null, t('consent')));
+    const download = el('button', 'download', t('download'));
+    download.id = 'download-copy';
+    download.type = 'button';
+    download.addEventListener('click', () => downloadMoldHouseBrief(schema, answers, lang));
+    root.append(list, download);
+    if (canSend()) root.append(line);
+    return root;
+  }
+
+  function render() {
+    document.documentElement.lang = lang;
+    for (const [id, word] of Object.entries({ skip: 'skip', 'hero-label': 'label', 'hero-title': 'hero', 'hero-text': 'subtitle', 'hero-action': 'start', 'bar-space': 'space', 'account-label': 'account', 'confirmed-title': 'known', 'progress-title': 'progress', 'footer-text': 'footer', back: 'back' })) setText(id, word);
+    get('confirmed-items').replaceChildren(...words.facts.map((fact) => el('li', null, tr(fact))));
+    get('preview-note').hidden = !config.preview;
+    if (config.preview) setText('preview-note', 'preview');
+    document.querySelectorAll('[data-lang]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(lang === button.dataset.lang));
+      button.disabled = busy;
+    });
+
+    renderGallery();
+    get('section-count').textContent = `${t('section')} ${step + 1} ${t('of')} ${last + 1}`;
+    get('delivery-note').hidden = canSend() || Boolean(receipt);
+    if (!canSend()) setText('delivery-note', config.endpoint ? 'downloadMode' : 'downloadOnly');
+    const titles = [...schema.stages.map((stage) => tr(stage.title)), t('review')];
+    get('steps').setAttribute('aria-label', t('stepNav'));
+    get('steps').replaceChildren(...titles.map((title, index) => {
+      const item = el('button', 'step');
+      item.type = 'button';
+      item.disabled = busy || Boolean(receipt);
+      if (index === step) item.setAttribute('aria-current', 'step');
+      item.append(el('strong', null, String(index + 1).padStart(2, '0')), el('span', null, title));
+      item.addEventListener('click', () => go(index));
+      return item;
+    }));
+
+    const root = get('step-content');
+    const box = el('div', 'step-heading');
+    const title = el('h2', null, receipt ? t(receipt.preview ? 'demoDone' : 'delivered') : titles[step]);
+    title.id = 'step-title';
+    title.tabIndex = -1;
+    box.append(title);
+    root.replaceChildren(box);
+    if (receipt) {
+      const confirm = el('div', 'receipt');
+      confirm.append(el('p', null, t(receipt.preview ? 'demoThanks' : 'thanks')), el('p', null, `${t('ref')} ${receipt.ref}`));
+      root.append(confirm);
+    } else if (step === last) {
+      root.append(el('p', 'intro', t(canSend() ? 'reviewIntro' : 'reviewLocal')), summary());
+    } else {
+      const stage = schema.stages[step];
+      const grid = el('div', 'fields');
+      grid.append(...stage.fields.map(renderField));
+      root.append(el('p', 'intro', tr(stage.intro)), grid);
+    }
+
+    get('actions').hidden = Boolean(receipt);
+    get('back').hidden = step === 0;
+    get('back').disabled = busy;
+    get('next').disabled = busy;
+    get('next').hidden = step === last && !canSend();
+    setText('next', busy ? 'sending' : step === last ? config.preview ? 'sendDemo' : 'send' : step === last - 1 ? 'check' : 'next');
+    clearMessage();
+    save();
+  }
+
+  document.querySelectorAll('[data-lang]').forEach((button) => button.addEventListener('click', () => {
+    if (!busy) {
+      lang = button.dataset.lang;
+      render();
+    }
+  }));
+  get('back').addEventListener('click', () => go(step - 1));
+
+  get('form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (busy || receipt) return;
+    if (step < last) {
+      const missing = schema.stages[step].fields.find((field) => field.required && !showAnswer(field));
+      if (missing) message('required', get(`question-${missing.id}`));
+      else go(step + 1);
+      return;
+    }
+    for (const [index, stage] of schema.stages.entries()) {
+      const missing = stage.fields.find((field) => field.required && !showAnswer(field));
+      if (missing) {
+        go(index);
+        message('required', get(`question-${missing.id}`));
+        return;
+      }
+    }
+    if (!canSend()) return;
+    if (!consented) {
+      message('permit', get('consent'));
+      return;
+    }
+    if (!config.preview && !config.endpoint) {
+      message('inactive');
+      return;
+    }
+    if (!config.preview && !invite) {
+      message('missingInvite');
+      return;
+    }
+
+    const body = JSON.stringify({ version: schema.version, answers });
+    if (pending?.body !== body) pending = { body, id: crypto.randomUUID() };
+    busy = true;
+    render();
+    let error;
+    try {
+      if (config.preview) {
+        receipt = { ref: `MH-DEMO-${pending.id.slice(0, 6).toUpperCase()}`, preview: true };
+      } else {
+        const response = await fetch(config.endpoint, {
+          method: 'POST',
+          credentials: 'omit',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${invite}` },
+          body: JSON.stringify({ ...JSON.parse(body), id: pending.id, confirmed: true }),
+          signal: AbortSignal.timeout(14000),
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ref) error = response.status === 401 ? 'missingInvite' : response.status === 503 ? 'inactive' : 'network';
+        else receipt = { ref: result.ref };
+      }
+    } catch {
+      error = 'network';
+    } finally {
+      busy = false;
+    }
+    if (receipt) {
+      receipt.count = fields.filter(showAnswer).length;
+      pending = null;
+      answers = {};
+    }
+    render();
+    if (error) message(error);
+    else get('step-title').focus({ preventScroll: true });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
